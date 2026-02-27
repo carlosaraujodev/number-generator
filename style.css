@@ -1,0 +1,51 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+    font: 62.5%;
+
+    /* content */
+    --content-primary: #FFF;
+    --content-secondary: #C7C9CC;
+    --content-tertiary: #D9D9D9;
+    --content-brand: #C58DE7;
+    --color-inverse: #030203;
+
+    /* background */
+    --background-primary: #020202;
+    --background-secondary: #111012;
+    --background-tertiary: #24222E;
+    --background-brand: #C58DE7;
+    --background-gray: #3D3D3D;
+
+    /* accent */
+    --accent-pink: #D586E0;
+    --accent-blue: #91A1FA;
+    --accent-green: #77C0AA;
+    --accent-lime: #D1DC97;
+    --accent-red: #E9A9B3;
+
+    /* gradients */
+    --grandient-border: #77C0AF 0%, #D1DC97 14.84%, #E9A9B3 32.15%, #D586E0 65.79%, #91A1FA 84.58%;
+    --gradient-background: #D586E0 0%, #91A1FA 98.93%;
+    --gradient-content: #C7C9CC 0%, #3D3D3D 100%;
+
+    /* fonts */
+    --display-large: 800 7.2rem/130% "Sora", sans-serif;
+    --display-medium: 800 4rem/130% "Sora", sans-serif;
+    --display-small: 700 3.2rem/130% "Sora", sans-serif;
+
+    --overline: 700 1.6rem/150% "Roboto Mono", monospace;
+
+    --paragraph-large: 500 1.6rem/150% "Roboto Flex", sans-serif;
+    --paragraph-medium: 500 1.4rem/150% "Roboto Flex", sans-serif;
+    --label-medium: 700 2rem/150% "Roboto Flex", sans-serif;
+    --label-small: 700 1.6/150% "Roboto Flex", sans-serif;
+} 
+
+
