@@ -50,7 +50,7 @@
 }
 
 body {
-    background-color:var(--background-primary);
+    background-color: var(--background-primary);
     background-image: url(./assets/Shapes.png);
     background-size: contain;
 
@@ -61,7 +61,7 @@ body {
     align-items: center;
 }
 
-#app{
+#app {
     min-width: 111.2rem;
 }
 
@@ -85,41 +85,41 @@ main {
     margin-bottom: 1.2rem;
 }
 
-#info h1{
+#info h1 {
     font: var(--display-large);
     text-transform: uppercase;
     color: var(--content-primary);
     margin-bottom: 3.8rem;
 }
 
-#doubts{
+#doubts {
     display: grid;
     gap: 3.6rem;
 
     max-width: 38.6rem;
 }
 
-#doubts .doubt{
+#doubts .doubt {
     display: flex;
     gap: .8rem;
 }
 
-#doubts .doubt img{
+#doubts .doubt img {
     width: 2rem;
     height: 2rem;
 }
 
-#doubts .doubt span{
+#doubts .doubt span {
     font: var(--paragraph-medium);
     color: var(--content-brand);
 }
 
-#doubts .doubt p{
+#doubts .doubt p {
     font: var(--paragraph-small);
     color: var(--content-secondary);
 }
 
-#number-generator{
+#number-generator {
     display: flex;
     flex-direction: column;
     gap: 4rem;
@@ -128,27 +128,88 @@ main {
     align-self: center;
 }
 
-#number-generator .top{
+#number-generator .top {
     display: grid;
     gap: .2rem;
 }
 
-#number-generator .top span{
+#number-generator .top span {
     font: var(--label-medium);
     text-transform: uppercase;
     color: var(--content-primary);
 }
 
-#number-generator .top p{
+#number-generator .top p {
     font: var(--paragraph-large);
     color: var(--content-primary);
 }
 
-#inputs{
+#inputs {
     display: grid;
 }
 
-#inputs button{
+#repeat {
+    position: relative;
+    height: 2rem;
+    width: 3rem;
+    
+    appearance: none;
+}
+
+#repeat::before {
+    display: flex;
+    content: "";
+    height: 2rem;
+    width: 3rem;
+    border-radius: 1.6rem;
+    background-color: var(--content-tertiary);
+
+    transition: .2s;
+
+}
+
+#repeat::after{
+    display: flex;
+    position: absolute;
+    content: "";
+    height: 1.4rem;
+    width: 1.4rem;
+    border-radius: 100%;
+    background: var(--content-primary);
+    top: .3rem;
+    left: .3rem;
+
+    transition: .2s;
+}
+
+
+#repeat:checked::before {
+    display: flex;
+    content: "";
+    height: 2rem;
+    width: 3rem;
+    border-radius: 1.6rem;
+    background: linear-gradient(var(--gradient-background));
+
+    transition: .2s;
+
+}
+
+#repeat:checked::after{
+    display: flex;
+    position: absolute;
+    content: "";
+    height: 1.4rem;
+    width: 1.4rem;
+    border-radius: 100%;
+    background: var(--content-primary);
+    top: .3rem;
+    left: 1.3rem;
+
+    transition: .2s;
+}
+
+#inputs button {
     display: flex;
     gap: .8rem;
 
@@ -164,31 +225,31 @@ main {
     padding: 1.6rem 0;
 }
 
-#inputs button img{
+#inputs button img {
     height: 2.4rem;
     width: 2.4rem;
     align-self: center;
 }
 
-#numbers{
+#numbers {
     display: flex;
     gap: 1.2rem;
 }
 
-#numbers .input-wrapper{
+#numbers .input-wrapper {
     display: grid;
     gap: .8rem;
     margin-bottom: 2rem;
 }
 
-#numbers .input-wrapper label{
+#numbers .input-wrapper label {
     font: var(--label-medium);
     color: var(--content-secondary);
     text-transform: uppercase;
     text-align: center;
 }
 
-#numbers .input-wrapper input{
+#numbers .input-wrapper input {
     font: var(--display-small);
     color: var(--content-primary);
     width: 8.6rem;
@@ -196,16 +257,17 @@ main {
     background-color: var(--background-secondary);
     border: none;
     border-radius: .8rem;
-    text-align: center;
 }
 
-#repeat-numbers{
+#repeat-numbers {
     display: flex;
     gap: .8rem;
     margin-bottom: 4rem;
+    align-items: center;
+
 }
 
-#repeat-numbers label{
+#repeat-numbers label {
     font: var(--paragraph-small);
     color: var(--content-primary);
 }
