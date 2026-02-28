@@ -7,7 +7,7 @@
 }
 
 :root {
-    font: 62.5%;
+    font-size: 62.5%;
 
     /* content */
     --content-primary: #FFF;
@@ -36,16 +36,176 @@
     --gradient-content: #C7C9CC 0%, #3D3D3D 100%;
 
     /* fonts */
-    --display-large: 800 7.2rem/130% "Sora", sans-serif;
-    --display-medium: 800 4rem/130% "Sora", sans-serif;
-    --display-small: 700 3.2rem/130% "Sora", sans-serif;
+    --display-large: 800 7.2rem/1.3 "Sora", sans-serif;
+    --display-medium: 800 4rem/1.3 "Sora", sans-serif;
+    --display-small: 700 3.2rem/1.3 "Sora", sans-serif;
 
-    --overline: 700 1.6rem/150% "Roboto Mono", monospace;
+    --overline: 700 1.6rem/1.5 "Roboto Mono", monospace;
 
-    --paragraph-large: 500 1.6rem/150% "Roboto Flex", sans-serif;
-    --paragraph-medium: 500 1.4rem/150% "Roboto Flex", sans-serif;
-    --label-medium: 700 2rem/150% "Roboto Flex", sans-serif;
-    --label-small: 700 1.6/150% "Roboto Flex", sans-serif;
-} 
+    --paragraph-large: 500 1.6rem/1.5 "Roboto Flex", sans-serif;
+    --paragraph-medium: 500 1.4rem/1.5 "Roboto Flex", sans-serif;
+    --paragraph-small: 500 1.2rem/1.5 "Roboto Flex", sans-serif;
+    --label-medium: 700 2rem/1.5 "Roboto Flex", sans-serif;
+    --label-small: 700 1.6/1.5 "Roboto Flex", sans-serif;
+}
 
+body {
+    background-color:var(--background-primary);
+    background-image: url(./assets/Shapes.png);
+    background-size: contain;
 
+    margin-top: 5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#app{
+    min-width: 111.2rem;
+}
+
+main {
+    display: flex;
+    padding: 3rem 0 15.3rem 1.4rem;
+    max-width: 109.8rem;
+    justify-content: space-between;
+}
+
+#info {
+    display: flex;
+    flex-direction: column;
+    max-width: 50.82rem;
+}
+
+#info h3 {
+    font: var(--overline);
+    color: #c7c9cc;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+#info h1{
+    font: var(--display-large);
+    text-transform: uppercase;
+    color: var(--content-primary);
+    margin-bottom: 3.8rem;
+}
+
+#doubts{
+    display: grid;
+    gap: 3.6rem;
+
+    max-width: 38.6rem;
+}
+
+#doubts .doubt{
+    display: flex;
+    gap: .8rem;
+}
+
+#doubts .doubt img{
+    width: 2rem;
+    height: 2rem;
+}
+
+#doubts .doubt span{
+    font: var(--paragraph-medium);
+    color: var(--content-brand);
+}
+
+#doubts .doubt p{
+    font: var(--paragraph-small);
+    color: var(--content-secondary);
+}
+
+#number-generator{
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    max-width: 48.2rem;
+    align-self: center;
+}
+
+#number-generator .top{
+    display: grid;
+    gap: .2rem;
+}
+
+#number-generator .top span{
+    font: var(--label-medium);
+    text-transform: uppercase;
+    color: var(--content-primary);
+}
+
+#number-generator .top p{
+    font: var(--paragraph-large);
+    color: var(--content-primary);
+}
+
+#inputs{
+    display: grid;
+}
+
+#inputs button{
+    display: flex;
+    gap: .8rem;
+
+    background: var(--background-secondary);
+    border: none;
+    border-radius: .8rem;
+    justify-content: center;
+
+    font: var(--label-medium);
+    color: var(--content-primary);
+    text-transform: uppercase;
+    height: fit-content;
+    padding: 1.6rem 0;
+}
+
+#inputs button img{
+    height: 2.4rem;
+    width: 2.4rem;
+    align-self: center;
+}
+
+#numbers{
+    display: flex;
+    gap: 1.2rem;
+}
+
+#numbers .input-wrapper{
+    display: grid;
+    gap: .8rem;
+    margin-bottom: 2rem;
+}
+
+#numbers .input-wrapper label{
+    font: var(--label-medium);
+    color: var(--content-secondary);
+    text-transform: uppercase;
+    text-align: center;
+}
+
+#numbers .input-wrapper input{
+    font: var(--display-small);
+    color: var(--content-primary);
+    width: 8.6rem;
+    height: 5.6rem;
+    background-color: var(--background-secondary);
+    border: none;
+    border-radius: .8rem;
+    text-align: center;
+}
+
+#repeat-numbers{
+    display: flex;
+    gap: .8rem;
+    margin-bottom: 4rem;
+}
+
+#repeat-numbers label{
+    font: var(--paragraph-small);
+    color: var(--content-primary);
+}
