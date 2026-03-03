@@ -152,7 +152,7 @@ main {
     position: relative;
     height: 2rem;
     width: 3rem;
-    
+
     appearance: none;
 }
 
@@ -168,7 +168,7 @@ main {
 
 }
 
-#repeat::after{
+#repeat::after {
     display: flex;
     position: absolute;
     content: "";
@@ -195,7 +195,7 @@ main {
 
 }
 
-#repeat:checked::after{
+#repeat:checked::after {
     display: flex;
     position: absolute;
     content: "";
@@ -209,9 +209,11 @@ main {
     transition: .2s;
 }
 
-#inputs button {
+#inputs button, .result button {
     display: flex;
     gap: .8rem;
+    width: 100%;
+    min-width: 48.2rem;
 
     background: var(--background-secondary);
     border: none;
@@ -223,33 +225,35 @@ main {
     text-transform: uppercase;
     height: fit-content;
     padding: 1.6rem 0;
+
+    cursor: pointer;
 }
 
-#inputs button img {
+#inputs button img, .result button img {
     height: 2.4rem;
     width: 2.4rem;
     align-self: center;
 }
 
-#numbers {
+.numbers {
     display: flex;
     gap: 1.2rem;
 }
 
-#numbers .input-wrapper {
+.numbers .input-wrapper {
     display: grid;
     gap: .8rem;
     margin-bottom: 2rem;
 }
 
-#numbers .input-wrapper label {
+.numbers .input-wrapper label {
     font: var(--label-medium);
     color: var(--content-secondary);
     text-transform: uppercase;
     text-align: center;
 }
 
-#numbers .input-wrapper input {
+.numbers .input-wrapper input {
     font: var(--display-small);
     color: var(--content-primary);
     width: 8.6rem;
@@ -257,6 +261,7 @@ main {
     background-color: var(--background-secondary);
     border: none;
     border-radius: .8rem;
+    text-align: center;
 }
 
 #repeat-numbers {
@@ -270,4 +275,33 @@ main {
 #repeat-numbers label {
     font: var(--paragraph-small);
     color: var(--content-primary);
+}
+
+/* Result */
+
+.result {
+    text-align: center;
+}
+
+.result .top p {
+    font: var(--overline);
+}
+
+.numbers ul {
+    display: flex;
+    list-style: none;
+    width: 100%;
+    justify-content: center;
+    gap: .4rem;
+    padding: 4.1rem 0;
+}
+
+.numbers li {
+    background-color: none;
+    font-family: Roboto-mono, sans-serif;
+    font-size: 4.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--background-brand);
+    padding: 1.3rem;
 }

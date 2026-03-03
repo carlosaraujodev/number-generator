@@ -42,13 +42,13 @@
             </div>
         </div>
         <div id="number-generator">
-            <div class="top">
+            <div class="top" >
                 <span>Quero sortear:</span>
                 <p>defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É
                     rápido e fácil!</p>
             </div>
-            <div id="inputs">
-                <div id="numbers">
+            <form id="inputs">
+                <div class="numbers">
                     <div class="input-wrapper">
                         <label for="quantity">números</label>
                         <input type="text" id="quantity" name="quantity">
@@ -67,8 +67,23 @@
                     <label for="repeat">Não repetir número</label>
                 </div>
                 <button>Sortear <img src="./assets/icons/Frame-1.svg" alt=""></button>
-            </div>
+            </form>
 
+            <div class="result">
+                <div class="top">
+                    <span>Resultado do sorteio</span>
+                    <p>1º Resultado</p>
+                </div>
+                <div class="numbers">
+                    <ul>
+                        <li>23</li>
+                        <li>12</li>
+                    </ul>
+                </div>
+                <button>
+                    Sortear novamente <img src="./assets/icons/Frame.svg" alt="">
+                </button>
+            </div>
         </div>
     </main>
     </div>
