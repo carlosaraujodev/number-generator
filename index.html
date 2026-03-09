@@ -51,25 +51,25 @@
                 <div class="numbers">
                     <div class="input-wrapper">
                         <label for="quantity">números</label>
-                        <input type="text" id="quantity" name="quantity">
+                        <input type="text" id="quantity" name="quantity" required>
                     </div>
                     <div class="input-wrapper">
-                        <label for="start">de</label>
-                        <input type="text" id="start" name="start">
+                        <label for="start">início</label>
+                        <input type="text" id="start" name="start" required>
                     </div>
                     <div class="input-wrapper">
-                        <label for="end">de</label>
-                        <input type="text" id="end" name="end">
+                        <label for="end">fim</label>
+                        <input type="text" id="end" name="end" required>
                     </div>
                 </div>
                 <div id="repeat-numbers">
-                    <input type="checkbox" name="repeat" id="repeat">
+                    <input type="checkbox" name="repeat" id="repeat" >
                     <label for="repeat">Não repetir número</label>
                 </div>
-                <button>Sortear <img src="./assets/icons/Frame-1.svg" alt=""></button>
+                <button id="draw">Sortear <img src="./assets/icons/Frame-1.svg" alt=""></button>
             </form>
 
-            <div class="result">
+            <!-- <div class="result">
                 <div class="top">
                     <span>Resultado do sorteio</span>
                     <p>1º Resultado</p>
@@ -83,10 +83,11 @@
                 <button>
                     Sortear novamente <img src="./assets/icons/Frame.svg" alt="">
                 </button>
-            </div>
+            </div> -->
         </div>
     </main>
     </div>
+    <script src="./scripts.js"></script>
 </body>
 
 </html>
