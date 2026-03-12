@@ -209,7 +209,8 @@ main {
     transition: .2s;
 }
 
-#inputs button, .result button {
+#inputs button,
+.result button {
     display: flex;
     gap: .8rem;
     width: 100%;
@@ -229,7 +230,8 @@ main {
     cursor: pointer;
 }
 
-#inputs button img, .result button img {
+#inputs button img,
+.result button img {
     height: 2.4rem;
     width: 2.4rem;
     align-self: center;
@@ -281,13 +283,21 @@ main {
 
 .result {
     text-align: center;
+    margin-block: auto;
 }
 
 .result .top p {
     font: var(--overline);
+    color: var(--content-secondary);
+    text-transform: uppercase;
 }
 
-.numbers ul {
+.result .top span{
+    font: var(--label-medium);
+    color: var(--content-primary);
+    text-transform: uppercase;
+}
+#generated-numbers ul {
     display: flex;
     list-style: none;
     width: 100%;
@@ -296,7 +306,7 @@ main {
     padding: 4.1rem 0;
 }
 
-.numbers li {
+#generated-numbers li {
     background-color: none;
     font-family: Roboto-mono, sans-serif;
     font-size: 4.8rem;
@@ -304,4 +314,8 @@ main {
     line-height: 1.5;
     color: var(--background-brand);
     padding: 1.3rem;
+}
+
+.hidden {
+    display: none !important;
 }

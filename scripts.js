@@ -19,7 +19,7 @@ onlyNumbers(inputEnd)
 
 form.onsubmit = (event) => {
     event.preventDefault()
-    generateNumbers()
+    printNumbers()
 }
 
 
@@ -30,9 +30,9 @@ function generateNumbers() {
 
     if (quantity == 0) {
         alert("O valor inserido no campo NUMEROS deve ser maior que 0")
-    } if (end <= start) {
+    } else if (end <= start) {
         alert("O valor inserido no campo FIM deve ser maior do que o valor inserido em INÍCIO")
-    } if (cantRepeat.checked && quantity > (end - start + 1)) {
+    } else if (cantRepeat.checked && quantity > (end - start + 1)) {
         alert("Quantidade solicitada é maior que o intervalo disponível")
     } else {
         var generatedNumbers = []
@@ -45,9 +45,53 @@ function generateNumbers() {
             } else {
                 generatedNumbers.push(generatedNumber)
             }
-
         }
-        console.log(generatedNumbers)
     }
+
+    return generatedNumbers
+}
+
+function printNumbers() {
+    var generatedNumbers = generateNumbers()
+    console.log(generatedNumbers)
+
+    try {
+        if (generatedNumbers.length > 0) {
+            const numberGenerator = document.getElementById("number-generator")
+            numberGenerator.classList.add("hidden")
+
+            var info = document.getElementById("info")
+
+            var printedNumbers = ` <div class="result">
+                    <div class="top">
+                        <span>Resultado do sorteio</span>
+                        <p>1º Resultado</p>
+                    </div>
+                    <div id="generated-numbers">
+                        <ul>
+                            
+                        </ul>
+                    </div>
+                    <button>
+                        Sortear novamente <img src="./assets/icons/Frame.svg" alt="">
+                    </button>
+        </div>`
+            info.insertAdjacentHTML("afterend", printedNumbers)
+
+            const numberList = document.querySelector("#generated-numbers ul")
+            console.log(numberList)
+
+            generatedNumbers.forEach(number => {
+                var liNumber = document.createElement("li")
+                liNumber.textContent = number
+                numberList.appendChild(liNumber)
+            });
+        }
+    } catch (error) {
+        console.log("ERRO: Nenhum numero gerado pois condições nao satisfazem")
+    }
+
+
+
 }
 
