@@ -210,7 +210,7 @@ main {
 }
 
 #inputs button,
-.result button {
+#result button {
     display: flex;
     gap: .8rem;
     width: 100%;
@@ -281,18 +281,18 @@ main {
 
 /* Result */
 
-.result {
+#result {
     text-align: center;
     margin-block: auto;
 }
 
-.result .top p {
+#result .top p {
     font: var(--overline);
     color: var(--content-secondary);
     text-transform: uppercase;
 }
 
-.result .top span{
+#result .top span{
     font: var(--label-medium);
     color: var(--content-primary);
     text-transform: uppercase;

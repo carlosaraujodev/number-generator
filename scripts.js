@@ -1,10 +1,13 @@
 // Armazenena os elementos da página em variáveis
-var inputQuantity = document.getElementById("quantity")
-var inputStart = document.getElementById("start")
-var inputEnd = document.getElementById("end")
-var cantRepeat = document.getElementById("repeat")
-var draw = document.getElementById("draw")
-var form = document.querySelector("form")
+const inputQuantity = document.getElementById("quantity")
+const inputStart = document.getElementById("start")
+const inputEnd = document.getElementById("end")
+const cantRepeat = document.getElementById("repeat")
+const draw = document.getElementById("draw")
+const form = document.querySelector("form")
+const numberGenerator = document.getElementById("number-generator")
+
+var results = 0
 
 // Função que faz os inputs aceitarem apenas números
 function onlyNumbers(field) {
@@ -19,10 +22,12 @@ onlyNumbers(inputEnd)
 
 form.onsubmit = (event) => {
     event.preventDefault()
+    results++
     printNumbers()
+
 }
 
-
+// Função que realiza o sorteio e armazena os numeros sorteados em um Array
 function generateNumbers() {
     var quantity = Number(inputQuantity.value)
     var start = Number(inputStart.value)
@@ -47,25 +52,23 @@ function generateNumbers() {
             }
         }
     }
-
     return generatedNumbers
 }
 
+// Função que imprime os numeros sorteados
 function printNumbers() {
     var generatedNumbers = generateNumbers()
     console.log(generatedNumbers)
-
     try {
         if (generatedNumbers.length > 0) {
-            const numberGenerator = document.getElementById("number-generator")
-            numberGenerator.classList.add("hidden")
+            numberGenerator.classList.toggle("hidden")
 
             var info = document.getElementById("info")
 
-            var printedNumbers = ` <div class="result">
+            var printedNumbers = ` <div id="result">
                     <div class="top">
                         <span>Resultado do sorteio</span>
-                        <p>1º Resultado</p>
+                        <p>${results}º Resultado</p>
                     </div>
                     <div id="generated-numbers">
                         <ul>
@@ -76,6 +79,8 @@ function printNumbers() {
                         Sortear novamente <img src="./assets/icons/Frame.svg" alt="">
                     </button>
         </div>`
+
+
             info.insertAdjacentHTML("afterend", printedNumbers)
 
             const numberList = document.querySelector("#generated-numbers ul")
@@ -87,11 +92,24 @@ function printNumbers() {
                 numberList.appendChild(liNumber)
             });
         }
+        sortAgain()
+
     } catch (error) {
         console.log("ERRO: Nenhum numero gerado pois condições nao satisfazem")
     }
-
-
-
 }
 
+// Função que volta a tela inicial para um novo sorteio
+function sortAgain() {
+    const printAgain = document.querySelector("#result button")
+    printAgain.onclick = () => {
+        numberGenerator.classList.toggle("hidden")
+        document.getElementById("result").remove()
+
+        inputQuantity.value = ""
+        inputStart.value = ""
+        inputEnd.value = ""
+
+    }
+
+}
