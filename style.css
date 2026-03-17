@@ -216,7 +216,7 @@ main {
     width: 100%;
     min-width: 48.2rem;
 
-    background: var(--background-secondary);
+    background: var(--background-tertiary);
     border: none;
     border-radius: .8rem;
     justify-content: center;
@@ -228,6 +228,21 @@ main {
     padding: 1.6rem 0;
 
     cursor: pointer;
+    transition: .25s;
+}
+
+#result button{
+    scale: 0;
+    animation: appear ease-in-out .8s forwards; 
+}
+
+#inputs button:hover,
+#result button:hover {
+    background-color: var(--background-secondary);
+    border: 1.6px solid;
+    border-image: var(--grandient-border);
+
+    transition: .25s;
 }
 
 #inputs button img,
@@ -264,6 +279,18 @@ main {
     border: none;
     border-radius: .8rem;
     text-align: center;
+    transition: .25s;
+
+}
+
+.numbers .input-wrapper input:hover,
+.numbers .input-wrapper input:active {
+    background-color: var(--background-tertiary);
+    outline: none;
+    border: 1.6px solid;
+    border-image: var(--grandient-border);
+
+    transition: .25s;
 }
 
 #repeat-numbers {
@@ -292,30 +319,61 @@ main {
     text-transform: uppercase;
 }
 
-#result .top span{
+#result .top span {
     font: var(--label-medium);
     color: var(--content-primary);
     text-transform: uppercase;
 }
+
 #generated-numbers ul {
     display: flex;
+    flex-wrap: wrap;
     list-style: none;
-    width: 100%;
+    max-width: 48.2rem;
     justify-content: center;
-    gap: .4rem;
-    padding: 4.1rem 0;
 }
 
 #generated-numbers li {
-    background-color: none;
+    position: relative;
     font-family: Roboto-mono, sans-serif;
     font-size: 4.8rem;
     font-weight: 700;
     line-height: 1.5;
-    color: var(--background-brand);
+    color: var(--content-brand);
     padding: 1.3rem;
+    min-width: 5.8rem;
+
+    animation:  appear ease-in-out 1s backwards;
+}
+
+
+
+#generated-numbers li::after{
+    display: flex;
+    position: absolute;
+    z-index: -1;
+    content: "";
+    height: 10rem;
+    width: 10rem;
+    left: 0;
+    top: 0;
+    
+    border-radius: 2.8rem;
 }
 
 .hidden {
     display: none !important;
+}
+
+
+@keyframes appear{
+    0%{
+        opacity: 0;
+        scale: 0;
+        color: var(--color-inverse);
+    }
+    100%{
+        opacity: 1;
+        scale: 1;
+    }
 }
