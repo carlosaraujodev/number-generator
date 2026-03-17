@@ -9,6 +9,9 @@ const numberGenerator = document.getElementById("number-generator")
 
 var results = 0
 
+var animationDelay = .5
+
+
 // Função que faz os inputs aceitarem apenas números
 function onlyNumbers(field) {
     field.oninput = () => {
@@ -90,6 +93,9 @@ function printNumbers() {
                 var liNumber = document.createElement("li")
                 liNumber.textContent = number
                 numberList.appendChild(liNumber)
+
+                liNumber.style.animationDelay = `${animationDelay}s`
+                animationDelay += .7
             });
         }
         sortAgain()
@@ -102,8 +108,12 @@ function printNumbers() {
 // Função que volta a tela inicial para um novo sorteio
 function sortAgain() {
     const printAgain = document.querySelector("#result button")
+    animationDelay += .5
+
+    printAgain.style.animationDelay = `${animationDelay}s`
     printAgain.onclick = () => {
         numberGenerator.classList.toggle("hidden")
+
         document.getElementById("result").remove()
 
         inputQuantity.value = ""
@@ -111,5 +121,7 @@ function sortAgain() {
         inputEnd.value = ""
 
     }
+
+    animationDelay = 0.5
 
 }
