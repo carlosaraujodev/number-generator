@@ -61,7 +61,6 @@ function generateNumbers() {
 // Função que imprime os numeros sorteados
 function printNumbers() {
     var generatedNumbers = generateNumbers()
-    console.log(generatedNumbers)
     try {
         if (generatedNumbers.length > 0) {
             numberGenerator.classList.toggle("hidden")
@@ -87,7 +86,6 @@ function printNumbers() {
             info.insertAdjacentHTML("afterend", printedNumbers)
 
             const numberList = document.querySelector("#generated-numbers ul")
-            console.log(numberList)
 
             generatedNumbers.forEach(number => {
                 var liNumber = document.createElement("li")

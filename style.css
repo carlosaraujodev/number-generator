@@ -317,6 +317,7 @@ main {
 /* Result */
 
 #result {
+    width: 48.2rem;
     grid-area: generator;
     text-align: center;
     margin-block: auto;
@@ -336,9 +337,7 @@ main {
 
 #generated-numbers ul {
     display: flex;
-    flex-wrap: wrap;
     list-style: none;
-    max-width: 48.2rem;
     justify-content: center;
 }
 
