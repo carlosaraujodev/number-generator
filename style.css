@@ -62,17 +62,24 @@ body {
 }
 
 #app {
-    min-width: 111.2rem;
+    display: flex;
+    flex-direction: column;
 }
 
 main {
-    display: flex;
-    padding: 3rem 0 15.3rem 1.4rem;
+    display: grid;
+    grid-template-columns: fit-content fit-content;
+    grid-template-areas:
+        "info generator"
+        "doubts generator";
+    padding: 3rem 0 15.3rem 0;
+    column-gap: 6rem;
     max-width: 109.8rem;
     justify-content: space-between;
 }
 
 #info {
+    grid-area: info;
     display: flex;
     flex-direction: column;
     max-width: 50.82rem;
@@ -93,6 +100,7 @@ main {
 }
 
 #doubts {
+    grid-area: doubts;
     display: grid;
     gap: 3.6rem;
 
@@ -120,6 +128,7 @@ main {
 }
 
 #number-generator {
+    grid-area: generator;
     display: flex;
     flex-direction: column;
     gap: 4rem;
@@ -214,7 +223,6 @@ main {
     display: flex;
     gap: .8rem;
     width: 100%;
-    min-width: 48.2rem;
 
     background: var(--background-tertiary);
     border: none;
@@ -231,9 +239,9 @@ main {
     transition: .25s;
 }
 
-#result button{
+#result button {
     scale: 0;
-    animation: appear ease-in-out .8s forwards; 
+    animation: appear ease-in-out .8s forwards;
 }
 
 #inputs button:hover,
@@ -309,6 +317,7 @@ main {
 /* Result */
 
 #result {
+    grid-area: generator;
     text-align: center;
     margin-block: auto;
 }
@@ -343,12 +352,12 @@ main {
     padding: 1.3rem;
     min-width: 5.8rem;
 
-    animation:  appear ease-in-out 1s backwards;
+    animation: appear ease-in-out 1s backwards;
 }
 
 
 
-#generated-numbers li::after{
+#generated-numbers li::after {
     display: flex;
     position: absolute;
     z-index: -1;
@@ -357,7 +366,7 @@ main {
     width: 10rem;
     left: 0;
     top: 0;
-    
+
     border-radius: 2.8rem;
 }
 
@@ -366,14 +375,58 @@ main {
 }
 
 
-@keyframes appear{
-    0%{
+@keyframes appear {
+    0% {
         opacity: 0;
         scale: 0;
         color: var(--color-inverse);
     }
-    100%{
+
+    100% {
         opacity: 1;
         scale: 1;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    body {
+        width: 100vw;
+    }
+
+    #app {
+        margin: auto;
+    }
+
+    main {
+        justify-content: space-around;
+        padding-inline: 0;
+        gap: 3rem;
+    }
+
+    #result,
+    #number-generator {
+        max-width: 30rem;
+    }
+}
+
+@media (max-width:860px) {
+    #app {
+        max-width: 39rem;
+    }
+
+    header {
+        margin: auto;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        max-width: 31.9rem;
+    }
+
+    #info h1 {
+        font: var(--display-medium);
+        margin-bottom: 0;
     }
 }

@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorteador de Números</title>
+    <link rel="shortcut icon" href="./assets/icons/favicon.svg" type="image/x-icon">
     <link rel="stylesheet" href="./style.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Sora:wght@100..800&display=swap"
@@ -15,20 +16,54 @@
 
 <body>
     <div id="app">
-            <header>
-        <img src="./assets/logo.svg" alt="NUMBERS">
-    </header>
+        <header>
+            <img src="./assets/logo.svg" alt="NUMBERS">
+        </header>
 
-    <main>
-        <div id="info">
-            <h3>Online - gratuito</h3>
-            <h1>Sorteador de números</h1>
+        <main>
+            <div id="info">
+                <h3>Online - gratuito</h3>
+                <h1>Sorteador de números</h1>
+            </div>
+
+
+
+            <div id="number-generator">
+                <div class="top">
+                    <span>Quero sortear:</span>
+                    <p>defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É
+                        rápido e fácil!</p>
+                </div>
+                <form id="inputs">
+                    <div class="numbers">
+                        <div class="input-wrapper">
+                            <label for="quantity">números</label>
+                            <input type="text" id="quantity" name="quantity" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="start">início</label>
+                            <input type="text" id="start" name="start" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="end">fim</label>
+                            <input type="text" id="end" name="end" required>
+                        </div>
+                    </div>
+                    <div id="repeat-numbers">
+                        <input type="checkbox" name="repeat" id="repeat">
+                        <label for="repeat">Não repetir número</label>
+                    </div>
+                    <button id="draw">Sortear <img src="./assets/icons/Frame-1.svg" alt=""></button>
+                </form>
+
+            </div>
             <div id="doubts">
                 <div class="doubt">
                     <img src="./assets/icons/Frame-2.svg" alt="">
                     <div>
                         <span>Como funciona o sorteador de números?</span>
-                        <p>O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo
+                        <p>O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do
+                            intervalo
                             especificado pelo usuário.</p>
                     </div>
                 </div>
@@ -36,42 +71,13 @@
                     <img src="./assets/icons/Frame-2.svg" alt="">
                     <div>
                         <span>Posso escolher o intervalo dos números?</span>
-                        <p>Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.</p>
+                        <p>Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-        
-        <div id="number-generator">
-            <div class="top" >
-                <span>Quero sortear:</span>
-                <p>defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É
-                    rápido e fácil!</p>
-            </div>
-            <form id="inputs">
-                <div class="numbers">
-                    <div class="input-wrapper">
-                        <label for="quantity">números</label>
-                        <input type="text" id="quantity" name="quantity" required>
-                    </div>
-                    <div class="input-wrapper">
-                        <label for="start">início</label>
-                        <input type="text" id="start" name="start" required>
-                    </div>
-                    <div class="input-wrapper">
-                        <label for="end">fim</label>
-                        <input type="text" id="end" name="end" required>
-                    </div>
-                </div>
-                <div id="repeat-numbers">
-                    <input type="checkbox" name="repeat" id="repeat" >
-                    <label for="repeat">Não repetir número</label>
-                </div>
-                <button id="draw">Sortear <img src="./assets/icons/Frame-1.svg" alt=""></button>
-            </form>
 
-        </div>
-    </main>
+        </main>
     </div>
     <script src="./scripts.js"></script>
 </body>
